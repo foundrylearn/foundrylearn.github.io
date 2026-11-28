@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foundry: Learn coding and AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--card:#fff;--ink:#14213d;--mute:#52607a;--line:#d5dcea;--blue:#2447d8;--on:#fff;--amber:#c97800;--code:#e9eefa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1729;--card:#18233b;--ink:#e8edf8;--mute:#a5b1ca;--line:#2c3a59;--blue:#8aa2ff;--on:#0f1729;--amber:#ffb23e;--code:#0a101f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1729;--card:#18233b;--ink:#e8edf8;--mute:#a5b1ca;--line:#2c3a59;--blue:#8aa2ff;--on:#0f1729;--amber:#ffb23e;--code:#0a101f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1280px;margin:auto}
+aside{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:24px 16px;background:var(--card);border-right:1px solid var(--line);min-height:100vh}
+aside b{font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px;flex-shrink:0;margin:0 10px 18px}
+aside a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none;white-space:nowrap}aside a.on{background:var(--blue);color:var(--on)}
+main{padding:36px clamp(16px,4vw,52px) 64px}h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px;font-weight:800}h2{margin:32px 0 12px}p{max-width:68ch}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;color:var(--ink);text-decoration:none;display:block}a.card:hover{border-color:var(--blue)}.card strong{font-size:19px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber)}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+textarea,pre{font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--code)}textarea{min-height:200px;resize:vertical}pre{padding:16px;border-radius:8px;overflow-x:auto;border:1px solid var(--line)}
+button,.btn{font:700 15px "Schibsted Grotesk",system-ui,sans-serif;background:var(--blue);color:var(--on);border:1px solid var(--blue);border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 8px 8px 0}.alt{background:transparent;color:var(--blue)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:760px){.app{display:block}aside{display:flex;overflow-x:auto;min-height:0;padding:10px;gap:4px;z-index:5;border-bottom:1px solid var(--line)}aside b{margin:6px 8px;font-size:19px}}
+body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--blue) 16%,transparent),transparent),var(--bg)}
+.card{border-radius:16px;box-shadow:0 8px 24px -18px #14213d80}a.card{transition:transform .2s}a.card:hover{transform:translateY(-3px)}
+button,.btn{border-radius:10px}aside a{border-radius:10px;font-weight:500}pre{border-radius:14px;tab-size:2}
+.hero{background:linear-gradient(125deg,#1b2f8f,#3159e8 60%,#6a4bd6);color:#fff;border-radius:22px;padding:clamp(22px,4vw,44px);margin-bottom:20px}.hero p{color:#e4eaff}
+.badge{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--blue);color:var(--on);font-weight:800;margin-bottom:10px}
+.note{border-left:4px solid var(--amber);background:var(--card);padding:2px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border-color:var(--line)}
+.ide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}.ide>*{min-width:0}.ide textarea{min-height:380px}.ide pre,.ide iframe{width:100%;height:380px;margin:0;overflow:auto}iframe{background:#fff;border:1px solid var(--line);border-radius:14px}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+.pro{background:#12101f;color:#f6f1e4;border-radius:26px;padding:clamp(16px,3vw,36px);--card:#1d1a30;--ink:#f6f1e4;--mute:#bdb6d1;--line:#3a3358;--blue:#f2c14e;--on:#1a1405;--amber:#f2c14e;--code:#0b0914}
+.pro .top{background:linear-gradient(120deg,#3a2a68,#1d1a30 55%,#5a4314);border:1px solid #f2c14e66;border-radius:20px;padding:24px;margin-bottom:20px}.price{font-size:48px;font-weight:800;color:var(--amber);margin:0}
+.pro .badge{border-radius:50%}.pro .card{color:var(--ink)}
+.level{margin:0 0 14px}.level label{display:flex;gap:10px;padding:8px 0;align-items:center}.level input{width:20px;height:20px;accent-color:#f2c14e;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app"><aside id="nav" aria-label="Main"></aside><main id="main"></main></div>
+<script>
+// [id, name, level, summary, lessons[[title, explanation, code, task]]]
+const T=[
+["html","HTML","Beginner","Start here: build your first web page.",[
+["Your first page","HTML tells the browser what each piece of content is. An element usually has an opening tag, content and a closing tag. The head holds page settings; the body holds what people see.",`<!doctype html>\n<html lang="en">\n<head>\n  <title>My page</title>\n</head>\n<body>\n  <h1>Hello, world</h1>\n  <p>I am learning HTML.</p>\n</body>\n</html>`,"Change the heading and add a second paragraph."],
+["Links and images","Attributes add details to an element. A link uses href for its destination. An image uses src for its source and alt to describe it to people who cannot see it.",`<a href="https://example.com">Visit a site</a>\n<img src="cat.jpg" alt="A sleeping cat" width="200">`,"Add a second link. The image shows its alt text because cat.jpg does not exist here."],
+["Lists and tables","Use ul for unordered lists and ol for ordered steps. Tables are for data with rows and columns, not page layout.",`<ol>\n  <li>Learn HTML</li>\n  <li>Learn CSS</li>\n</ol>\n<table border="1">\n  <tr><th>Name</th><th>Score</th></tr>\n  <tr><td>Asha</td><td>92</td></tr>\n</table>`,"Add a third step and another table row."],
+["Forms","Forms collect input. Connect each label to its field so it is easier to tap and works with screen readers.",`<form>\n  <label for="email">Email</label>\n  <input id="email" type="email" required>\n  <button>Join</button>\n</form>`,"Add a name field with its own label."],
+["Semantic layout","Semantic elements name the parts of a page. They help readers, search engines and your future self.",`<header><h1>My portfolio</h1></header>\n<nav><a href="#work">Work</a></nav>\n<main><section id="work"><h2>Work</h2></section></main>\n<footer>Made by me</footer>`,"Build an About section inside main."]]],
+["python","Python","Beginner","The main language for AI and automation.",[
+["Variables and types","A variable is a name for a value. Python works out the type, such as text, integer or decimal.",`name = "Asha"\nage = 21\nprint(f"{name} is {age}")`,"Add a city variable and print it."],
+["Loops and conditions","Use if to make decisions and for to repeat work over a collection.",`for n in range(1, 6):\n    if n % 2 == 0:\n        print(n, "is even")`,"Print only multiples of 3 up to 30."],
+["Functions","A function packages steps you can reuse. It takes inputs and returns a result.",`def average(values):\n    return sum(values) / len(values)\n\nprint(average([80, 90, 70]))`,"Handle an empty list safely."]]],
+["javascript","JavaScript","Beginner","Make web pages interactive.",[
+["Values and functions","Use const for values that stay assigned and let for ones that change.",`const greet = name => "Hello, " + name;\nconsole.log(greet("Ravi"));`,"Greet three different people."],
+["Arrays","map, filter and reduce transform lists without manual loops.",`const marks = [45, 82, 67, 91];\nconsole.log(marks.filter(m => m >= 60));`,"Use map to add 5 to every mark."],
+["Async code","async and await let you wait for slow work, such as a network request.",`const wait = ms => new Promise(r => setTimeout(r, ms));\n(async () => { await wait(500); console.log("Done"); })();`,"Log a message before and after waiting."]]],
+["web","Web development","Beginner","Build sites with HTML, CSS and servers.",[
+["HTML structure","HTML describes meaning: headings, paragraphs, links and forms.",`<main>\n  <h1>My portfolio</h1>\n  <a href="#projects">Projects</a>\n</main>`,"Add a list of your skills."],
+["CSS layout","Flexbox arranges one direction. Grid arranges rows and columns.",`.cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}`,"Make a three-card layout that works on phones."],
+["APIs and servers","A server receives requests and sends responses, often as JSON.",`// Node.js\nrequire("http").createServer((req, res) => {\n  res.end(JSON.stringify({ ok: true }));\n}).listen(3000);`,"Return different data for /about."]]],
+["dsa","Data structures","Intermediate","Solve problems efficiently.",[
+["Complexity","Big O describes how work grows as input grows. A single loop is O(n).",`const sum = a => a.reduce((t, x) => t + x, 0);\nconsole.log(sum([1, 2, 3]));`,"What is the cost of two nested loops?"],
+["Binary search","Halve a sorted list repeatedly to find a value in O(log n).",`function find(a, x) {\n  let l = 0, r = a.length - 1;\n  while (l <= r) {\n    const m = (l + r) >> 1;\n    if (a[m] === x) return m;\n    a[m] < x ? l = m + 1 : r = m - 1;\n  }\n  return -1;\n}\nconsole.log(find([2, 5, 8, 12], 8));`,"Search for a missing value."],
+["Hash maps","A hash map looks up a key in constant time on average.",`const count = {};\nfor (const c of "banana") count[c] = (count[c] || 0) + 1;\nconsole.log(count);`,"Find the most frequent letter."]]],
+["data","Data and SQL","Intermediate","Query, clean and understand data.",[
+["SQL queries","SELECT picks columns, WHERE filters rows and ORDER BY sorts them.",`SELECT name, score FROM students\nWHERE score > 60\nORDER BY score DESC;`,"Show only the top five."],
+["pandas","pandas works with tables called DataFrames.",`import pandas as pd\ndf = pd.read_csv("sales.csv")\nprint(df.groupby("city")["amount"].sum())`,"Find the average amount per city."],
+["Cleaning data","Check for missing values and duplicates before modelling.",`df = df.drop_duplicates()\ndf["amount"] = df["amount"].fillna(df["amount"].median())`,"Count missing values per column."]]],
+["ml","Machine learning","Intermediate","Teach computers from examples.",[
+["Train and test","Hold back test data to measure how well a model handles unseen examples.",`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nX, y = load_iris(return_X_y=True)\nXtr, Xte, ytr, yte = train_test_split(X, y, random_state=1)`,"Change the test size to 30%."],
+["First model","After splitting the data, fit a classifier and score it on the test set.",`from sklearn.tree import DecisionTreeClassifier\nm = DecisionTreeClassifier(max_depth=3).fit(Xtr, ytr)\nprint(m.score(Xte, yte))`,"Compare depths 1, 3 and 10."],
+["Gradient descent","Adjust a parameter step by step in the direction that lowers error.",`let w = 0;\nfor (let i = 0; i < 20; i++) w -= 0.1 * 2 * (w - 4);\nconsole.log(w.toFixed(3));`,"Try learning rates 0.01 and 1.1."]]],
+["deep","Deep learning","Advanced","Neural networks for images, sound and text.",[
+["A neuron","A neuron takes a weighted sum, adds a bias and applies an activation.",`const relu = x => Math.max(0, x);\nconsole.log(relu(2 * 0.5 + 3 * 1 - 1));`,"Replace ReLU with a sigmoid."],
+["PyTorch network","Stack layers to learn complex patterns.",`import torch.nn as nn\nmodel = nn.Sequential(\n    nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))`,"Add a second hidden layer."],
+["Training loop","Predict, measure loss, backpropagate and update.",`# loader, loss_fn and opt are defined beforehand\nfor x, y in loader:\n    opt.zero_grad()\n    loss_fn(model(x), y).backward()\n    opt.step()`,"Explain why zero_grad is needed."]]],
+["llm","Generative AI","Advanced","Language models, retrieval and agents.",[
+["Prompting","State the goal, context, constraints and output format clearly.",`Summarise this report for a new employee.\nUse 5 bullet points and explain any jargon.\n<report>...</report>`,"Add an example of the output you want."],
+["Retrieval (RAG)","Find relevant passages first, then give them to the model with the question.",`const docs = ["Refunds take 5 days", "Office opens at 9"];\nconsole.log(docs.filter(d => d.toLowerCase().includes("refund")));`,"Rank passages by number of matching words."],
+["Agents and safety","An agent lets a model choose tools in a loop. Limit permissions and require approval for risky actions.",`const allowed = ["search", "read"];\nconst canRun = tool => allowed.includes(tool);\nconsole.log(canRun("delete"));`,"Add an approval step for sending email."]]]];
+let done={};try{done=JSON.parse(localStorage.getItem("foundry"))||{}}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// Plain-words picture and common mistake for each lesson
+const G={html:[["A page is like a labelled parcel: tags say what is inside.","Forgetting a closing tag."],["Attributes are the settings on an element.","Leaving out alt text."],["A list is a to-do note; a table is a spreadsheet.","Using tables to position a layout."],["A form is a paper application on screen.","Using placeholder text instead of a label."],["Think of the rooms in a house, each with a purpose.","Using div for everything."]],python:[["A variable is a labelled box.","Putting quotes around a variable name."],["A loop is a checklist applied to every item.","Wrong indentation."],["A function is a recipe you can reuse.","Printing when you need to return."]],javascript:[["A name tag attached to a value.","Reassigning a const."],["An assembly line for list items.","Forgetting that map returns a new array."],["Order food, then continue when it arrives.","Forgetting await."]],web:[["HTML is the skeleton of a page.","Skipping heading levels."],["Grid is a set of adjustable shelves.","Using fixed widths on phones."],["A server is a waiter taking requests.","Never sending a response."]],dsa:[["Count the work as the queue gets longer.","Confusing speed on one input with growth."],["Open a dictionary in the middle.","Searching an unsorted list."],["A coat check: the ticket finds the item.","Not handling a missing key."]],data:[["Asking a librarian a precise question.","Putting ORDER BY before WHERE."],["A spreadsheet controlled by code.","Not inspecting the columns first."],["Wash ingredients before cooking.","Filling gaps without asking why they exist."]],ml:[["Practice questions and a fresh exam.","Testing on training data."],["A flowchart learned from examples.","Choosing depth by training score."],["Walking downhill in small steps.","A learning rate that is too large."]],deep:[["A weighted vote.","Leaving out the activation."],["Layers are stations that refine a signal.","Mismatched layer sizes."],["Practise, check, correct, repeat.","Letting gradients pile up."]],llm:[["Briefing a new colleague.","Giving no context."],["An open-book exam.","Trusting irrelevant passages."],["An assistant holding limited keys.","Giving it every permission."]]};
+// One question per HTML lesson: question, options, correct index
+const Q=[["Which element holds visible content?",["head","body","title"],1],["Which attribute sets a link destination?",["src","alt","href"],2],["Which element makes a numbered list?",["ol","ul","tr"],0],["What connects a label to an input?",["for and id","href and src","type and alt"],0],["Which element holds the main content?",["footer","main","nav"],1]];
+const count=t=>t[4].filter((_,i)=>done[t[0]+i]).length;
+const card=t=>`<a class="card" href="#${t[0]}"><span class="badge">${t[1].slice(0,2)}</span><br><strong>${t[1]}</strong><p class="mute">${t[3]}</p><p>${t[2]}, ${count(t)} of ${t[4].length} done</p><div class="bar"><i style="display:block;width:${count(t)/t[4].length*100}%"></i></div></a>`;
+const PAY_LINK="";  // paste Razorpay link here
+const TUTOR_URL=""; // paste Apps Script link here
+const firebaseConfig={apiKey:"AIzaSyDwbluJK2E0QamFyITSUJrALM0QXOKendg",authDomain:"foundry-f51fc.firebaseapp.com",projectId:"foundry-f51fc",storageBucket:"foundry-f51fc.firebasestorage.app",messagingSenderId:"18049306672",appId:"1:18049306672:web:da24fa8b5a88c188a7ddf5"};
+const LV=["Beginner","Intermediate","Advanced","Professional"],PJ=["Build a calculator or quiz","Build a to-do manager that saves data","Build a service or data tool with tests","Ship a documented project and ask for code review"];
+// key: [name, starter code, one topic list per level]
+const P={
+python:["Python",'print("Hello")',"Variables,Loops,Functions","Classes,Files,Exceptions","Generators,Decorators,Async IO","Testing,Packaging,Profiling"],
+js:["JavaScript",'console.log("Hello");',"Variables,Functions,Arrays","DOM,Modules,Promises","Closures,Event loop,Performance","Testing,Security,Deployment"],
+ts:["TypeScript",'const msg: string = "Hello";',"Basic types,Functions,Interfaces","Unions,Narrowing,Generics","Mapped types,Conditional types,Utility types","Strict config,API typing,Large codebases"],
+java:["Java",'class Main {\n  public static void main(String[] a) {\n    System.out.println("Hello");\n  }\n}',"Types,Control flow,Methods","OOP,Collections,Exceptions","Streams,Concurrency,JVM memory","JUnit,Spring Boot,System design"],
+c:["C",'#include <stdio.h>\nint main(void) { puts("Hello"); }',"Types,Loops,Functions","Arrays,Pointers,Structs","Dynamic memory,Files,Data structures","Debugging,Memory safety,Build tools"],
+cpp:["C++",'#include <iostream>\nint main() { std::cout << "Hello"; }',"Types,Functions,References","Classes,STL containers,Algorithms","RAII,Templates,Move semantics","Concurrency,CMake,Profiling"],
+cs:["C#",'System.Console.WriteLine("Hello");',"Types,Control flow,Methods","Classes,Collections,LINQ","Async await,Generics,Delegates","Testing,ASP.NET Core,Architecture"],
+go:["Go",'package main\nimport "fmt"\nfunc main() { fmt.Println("Hello") }',"Variables,Loops,Functions","Slices,Structs,Interfaces","Goroutines,Channels,Context","Testing,HTTP services,Observability"],
+rust:["Rust",'fn main() { println!("Hello"); }',"Variables,Functions,Control flow","Ownership,Borrowing,Enums","Traits,Lifetimes,Concurrency","Cargo testing,Async services,Unsafe review"],
+php:["PHP",'<?php echo "Hello";',"Variables,Arrays,Functions","Forms,Sessions,OOP","Databases,Composer,Security","Testing,Laravel,Deployment"],
+kotlin:["Kotlin",'fun main() { println("Hello") }',"Values,Functions,Control flow","Classes,Null safety,Collections","Lambdas,Coroutines,Flow","Testing,Android apps,Architecture"],
+swift:["Swift",'print("Hello")',"Constants,Functions,Optionals","Structs,Classes,Protocols","Generics,Concurrency,Memory","Testing,SwiftUI apps,Release"],
+dart:["Dart",'void main() { print("Hello"); }',"Variables,Functions,Collections","Classes,Null safety,Futures","Streams,Isolates,Generics","Testing,Flutter apps,Release"],
+ruby:["Ruby",'puts "Hello"',"Variables,Methods,Arrays","Blocks,Classes,Modules","Metaprogramming,Gems,Concurrency","Testing,Rails,Deployment"],
+r:["R",'print("Hello")',"Vectors,Functions,Data frames","Data cleaning,dplyr,Plots","Statistics,Modelling,Functional tools","Reports,Packages,Shiny apps"],
+sql:["SQL","SELECT 'Hello';","SELECT,WHERE,ORDER BY","Joins,Grouping,Subqueries","Window functions,Indexes,Transactions","Schema design,Query tuning,Backups"]};
+const save=()=>{try{localStorage.setItem("foundry",JSON.stringify(done))}catch(e){}};
+const ADV=[["System design","Plan services that stay fast and reliable as users grow.","Design a URL shortener for millions of users."],["Concurrency","Coordinate work without race conditions or deadlocks.","Build a safe job queue with several workers."],["Distributed systems","Handle failures, retries and consistency across machines.","Make a payment request safe to retry."],["Security engineering","Model threats and defend authentication, data and dependencies.","Threat model a login system."],["Performance","Measure first, then fix the real bottleneck.","Profile a slow program and prove the speed-up."],["Database internals","Understand indexes, transactions and query plans.","Tune a slow query on a large table."],["LLM engineering","Build retrieval and tool use, and evaluate the answers.","Create a test set for a document assistant."],["MLOps","Deploy, monitor and retrain models responsibly.","Plan how to detect data drift."]];
+let fb,user=null,unlocked=false,ready=false,lessons=[],answer="",notice="";
+const redraw=()=>{if(location.hash.startsWith("#premium"))show()};
+async function startFirebase(){try{
+const url=n=>`https://www.gstatic.com/firebasejs/12.0.0/firebase-${n}.js`;
+const [A,U,F]=await Promise.all(["app","auth","firestore"].map(n=>import(url(n))));
+const app=A.initializeApp(firebaseConfig);fb={...U,...F,auth:U.getAuth(app),db:F.getFirestore(app)};
+fb.onAuthStateChanged(fb.auth,async u=>{user=u;unlocked=false;lessons=[];answer="";notice="";ready=false;redraw();
+try{if(u){unlocked=(await fb.getDoc(fb.doc(fb.db,"premium",u.uid))).exists();if(unlocked)(await fb.getDocs(fb.collection(fb.db,"lessons"))).forEach(l=>lessons.push(l.data()))}}catch(e){notice="Could not load: "+e.code}ready=true;redraw()})}
+catch(e){notice="Could not connect. Check your internet and reload.";redraw()}}
+function premium(m,key){const p=P[key],say=t=>{const x=$("#msg");if(x)x.textContent=t};
+if(!ready){m.innerHTML=`<div class="pro"><h1>Foundry Premium</h1><p id="msg"></p></div>`;say(notice||"Loading…");return}
+if(!unlocked){m.innerHTML=`<div class="pro"><div class="top"><h1>Foundry Premium</h1><p>AI tutor, lessons, labs and language roadmaps.</p><p class="price">₹100</p></div>${user?`<p id="who"></p><button id="buy">Buy premium for ₹100</button><p><label for="code">Your code</label></p><input id="code" autocomplete="off"><p><button id="use">Activate premium</button><button class="alt" id="out">Sign out</button></p>`:'<button id="in">Sign in with Google</button>'}<p id="msg" role="status"></p></div>`;say(notice);
+if(!user){$("#in").onclick=()=>fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()).catch(e=>say("Sign-in failed: "+e.code));return}
+$("#who").textContent="Signed in as "+user.email;$("#out").onclick=()=>fb.signOut(fb.auth);
+$("#buy").onclick=()=>PAY_LINK?open(PAY_LINK,"_blank","noopener"):say("Payments are coming soon.");
+$("#use").onclick=async()=>{const code=$("#code").value.trim().toUpperCase();if(!/^[A-Z0-9-]{8,40}$/.test(code))return say("Invalid code.");
+try{const batch=fb.writeBatch(fb.db);batch.update(fb.doc(fb.db,"codes",code),{usedBy:user.uid});batch.set(fb.doc(fb.db,"premium",user.uid),{code});await batch.commit();unlocked=true;(await fb.getDocs(fb.collection(fb.db,"lessons"))).forEach(l=>lessons.push(l.data()));show()}catch(e){say(unlocked?"Premium is active. Reload to see lessons.":"Code is invalid or already used.")}};return}
+if(p){m.innerHTML=`<div class="pro"><a class="btn alt" href="#premium">Premium home</a><div class="top"><h1>${p[0]}</h1></div><pre>${esc(p[1])}</pre>${LV.map((name,l)=>`<div class="card level"><strong>${name}</strong>${p[l+2].split(",").map((x,i)=>{const k=`p:${key}:${l}:${i}`;return`<label><input type="checkbox" data-k="${k}" ${done[k]?"checked":""}>${x}</label>`}).join("")}<p><b>Project:</b> ${PJ[l]}.</p></div>`).join("")}</div>`;
+m.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;save()});return}
+m.innerHTML=`<div class="pro"><div class="top"><h1>Premium is active ★</h1><button class="alt" id="out">Sign out</button></div><div class="card"><strong>AI Tutor</strong><p><input id="q" aria-label="Question" placeholder="Ask about coding or AI"></p><button id="ask">Ask</button><pre id="answer" style="white-space:pre-wrap"></pre></div><div id="mine"></div><h2>Advanced labs</h2><div class="grid">${ADV.map(a=>`<div class="card"><strong>${a[0]}</strong><p>${a[1]}</p><p><b>Challenge:</b> ${a[2]}</p></div>`).join("")}</div><h2>Languages</h2><div class="grid">${Object.entries(P).map(([k,v])=>`<a class="card" href="#premium-${k}"><strong>${v[0]}</strong></a>`).join("")}</div></div>`;
+lessons.forEach(l=>{const h=document.createElement("h2"),t=document.createElement("pre");h.textContent=l.title;t.textContent=l.text;t.style.whiteSpace="pre-wrap";$("#mine").append(h,t)});
+$("#out").onclick=()=>fb.signOut(fb.auth);$("#answer").textContent=answer;
+$("#ask").onclick=async()=>{const put=t=>{answer=t;const x=$("#answer");if(x)x.textContent=t};if(!TUTOR_URL)return put("Tutor is coming soon.");const question=$("#q").value;$("#ask").disabled=true;put("Thinking…");
+try{const token=await user.getIdToken(),res=await fetch(TUTOR_URL,{method:"POST",body:JSON.stringify({token,question})});put((await res.json()).text)}catch(e){put("Could not reach the tutor.")}const x=$("#ask");if(x)x.disabled=false}}
+let worker,timer,mode="js";const drafts={html:"<h1>Hello</h1>\n<p>Edit me, then press Run.</p>\n<style>h1 { color: royalblue; }</style>"};
+function run(code){if(mode==="html"){$("#view").srcdoc=code;$("#status").textContent="Preview updated";return}
+const out=$("#out"),status=$("#status"),log=m=>out.textContent+=m+"\n";out.textContent="";status.textContent="Running…";if(worker)worker.terminate();clearTimeout(timer);const start=performance.now(),fail=()=>status.textContent="The code runner could not start in this browser.";
+try{const src=`const send=(...a)=>postMessage({t:a.map(x=>typeof x==="object"?JSON.stringify(x,null,1):String(x)).join(" ")});console.log=console.info=console.warn=console.error=send;onmessage=e=>{try{new Function(e.data)()}catch(x){send(x.name+": "+x.message)}postMessage({done:1})}`;
+worker=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})));const w=worker;let done=false;w.onmessage=e=>{if(e.data.done){done=true;status.textContent="Finished in "+Math.round(performance.now()-start)+" ms"}else log(e.data.t)};w.onerror=fail;w.postMessage(code);timer=setTimeout(()=>{w.terminate();if(!done)status.textContent="Stopped after 4 seconds. Check for an endless loop."},4000)}catch(e){fail()}}
+function playground(m){const h=mode==="html";m.innerHTML=`<h1>Code playground</h1><p><button id="mj" class="${h?"alt":""}">JavaScript</button><button id="mh" class="${h?"":"alt"}">HTML and CSS</button></p><div class="ide"><textarea id="ed" spellcheck="false" aria-label="Code editor"></textarea>${h?'<iframe id="view" sandbox="allow-scripts" title="Page preview"></iframe>':'<pre id="out" aria-live="polite"></pre>'}</div><p id="status" class="mute" role="status">Press Run, or Ctrl/⌘ + Enter.</p><button id="go">▶ Run code</button><button class="alt" id="clear">Clear editor</button>`;
+const ed=$("#ed"),get=()=>h?drafts.html:draft,set=v=>h?drafts.html=v:draft=v;ed.value=get();ed.oninput=()=>set(ed.value);$("#go").onclick=()=>run(ed.value);$("#clear").onclick=()=>{ed.value="";set("");ed.focus()};
+ed.onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(ed.value)}};$("#mj").onclick=()=>{mode="js";playground(m)};$("#mh").onclick=()=>{mode="html";playground(m)};if(h)run(ed.value)}
+function show(){const [id,n]=location.hash.slice(1).split("-"),t=T.find(x=>x[0]===id),m=$("#main");
+$("#nav").innerHTML=`<b><svg width="32" height="32" viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="36" fill="#2447d8"/><path d="M44 36H120V60H70V72H106V96H70V124H44Z" fill="#fff"/><rect x="94" y="104" width="22" height="20" rx="4" fill="#ffb23e"/></svg>Foundry</b>`+[["home","Dashboard"],["premium","★ Premium"],...T,["playground","Code playground"]].map(x=>`<a href="#${x[0]}" class="${(id||"home")===x[0]?"on":""}">${x[1]}</a>`).join("");
+if(t){const i=Math.min(Math.max((+n||1)-1,0),t[4].length-1),l=t[4][i],k=t[0]+i;
+m.innerHTML=`<p class="mute">${t[1]}, lesson ${i+1} of ${t[4].length}</p><h1>${l[0]}</h1><div>${t[4].map((x,j)=>`<a class="btn ${j===i?"":"alt"}" href="#${id}-${j+1}">${done[id+j]?"✓ ":""}${x[0]}</a>`).join("")}</div><div class="note"><p><b>Picture it:</b> ${G[id][i][0]}</p></div><h2>How it works</h2><p>${l[1]}</p><h2>Example</h2><pre>${esc(l[2])}</pre><div class="card"><strong>Your task</strong><p>${l[3]}</p></div><div class="note"><p><b>Common mistake:</b> ${G[id][i][1]}</p></div>${id==="html"?`<h2>Quick check</h2><p>${Q[i][0]}</p>${Q[i][1].map((o,j)=>`<button class="opt" data-a="${j}">${o}</button>`).join("")}<p id="fb" role="status"></p>`:""}<p><button id="mark">${done[k]?"Mark as not done":"Mark as complete"}</button>${["html","javascript","dsa"].includes(id)||/console\.log/.test(l[2])&&!/require/.test(l[2])?'<button class="alt" id="try">Open in playground</button>':""}</p>`;
+$("#mark").onclick=()=>{done[k]=!done[k];try{localStorage.setItem("foundry",JSON.stringify(done))}catch(e){}show()};
+m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>$("#fb").textContent=+b.dataset.a===Q[i][2]?"Correct. Well done.":"Not yet. Reread the explanation and try again.");
+if($("#try"))$("#try").onclick=()=>{mode=id==="html"?"html":"js";mode==="html"?drafts.html=l[2]:draft=l[2];location.hash="playground"}}
+else if(id==="playground")playground(m);
+else if(id==="premium")premium(m,n);
+else{const total=T.reduce((s,t)=>s+count(t),0),next=T.find(t=>count(t)<t[4].length);
+m.innerHTML=`<div class="hero"><h1>Learn to code. Build with AI.</h1><p>Nine tracks and 29 lessons, from your first HTML tag to AI agents.</p></div><div class="card"><strong>${total} of 29 lessons complete</strong><div class="bar" style="margin:12px 0 16px"><i style="width:${total/29*100}%"></i></div>${next?`<a class="btn" href="#${next[0]}-${next[4].findIndex((_,i)=>!done[next[0]+i])+1}">Continue with ${next[1]}</a>`:"You finished every lesson."}</div><h2>Tracks</h2><input id="find" type="search" placeholder="Search tracks and lessons" aria-label="Search tracks and lessons"><p></p><div class="grid" id="list"></div><h2>Projects to build</h2><div class="grid">${[["Portfolio website","Web development"],["Sales dashboard","Data and SQL"],["Spam detector","Machine learning"],["Document assistant","Generative AI"]].map(p=>`<div class="card"><strong>${p[0]}</strong><p class="mute">Practises ${p[1]}</p></div>`).join("")}</div>`;
+const list=q=>$("#list").innerHTML=T.filter(t=>(t[1]+t[3]+t[4].map(l=>l[0])).toLowerCase().includes(q.toLowerCase())).map(card).join("")||"No matches. Try another word, such as Python.";
+list("");$("#find").oninput=e=>list(e.target.value)}
+scrollTo(0,0);const on=$("aside .on");if(on&&innerWidth<=760)$("#nav").scrollLeft=on.offsetLeft-80}
+let draft='const skills = ["code", "AI"];\nconsole.log("I am learning " + skills.join(" and "));';
+addEventListener("hashchange",show);show();
+startFirebase();
+</script>
+</body>
+</html>
